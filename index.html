@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manthan Patel — Aspiring AI Infrastructure Engineer exploring Linux, Cloud, DevOps and AI Inference.">
+  <title>Manthan Patel | AI Infrastructure Engineer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #080d18;
+      color: #e8edf7;
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: min(1100px, 90%); margin: auto; }
+
+    header {
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      background: rgba(8,13,24,.95);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo { font-size: 20px; font-weight: bold; color: #60a5fa; }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+      font-size: 14px;
+      color: #b8c4d8;
+    }
+
+    nav a:hover { color: #60a5fa; }
+
+    .hero { padding: 115px 0 100px; }
+
+    .tag {
+      display: inline-block;
+      color: #60a5fa;
+      border: 1px solid #25466f;
+      background: #102039;
+      border-radius: 30px;
+      padding: 7px 15px;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      max-width: 850px;
+    }
+
+    h1 span { color: #60a5fa; }
+
+    .hero p {
+      color: #a9b6ca;
+      max-width: 650px;
+      margin: 25px 0;
+      font-size: 17px;
+    }
+
+    .buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 21px;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 14px;
+      border: 1px solid #334155;
+    }
+
+    .primary { background: #2563eb; border-color: #2563eb; color: white; }
+    .btn:hover { opacity: .85; }
+
+    section { padding: 75px 0; border-top: 1px solid #172235; }
+
+    .section-title { font-size: 30px; margin-bottom: 12px; }
+    .section-intro { color: #94a3b8; margin-bottom: 30px; }
+
+    .about-text { color: #b8c4d8; max-width: 800px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #101827;
+      border: 1px solid #26354a;
+      border-radius: 12px;
+      padding: 23px;
+    }
+
+    .card h3 { color: #dceaff; margin-bottom: 10px; }
+    .card p { color: #9eacc1; font-size: 14px; }
+    .card .symbol { font-size: 25px; margin-bottom: 12px; }
+
+    .journey {
+      border-left: 2px solid #2563eb;
+      padding-left: 24px;
+      color: #a9b6ca;
+    }
+
+    .journey h3 { color: #e8edf7; margin-bottom: 5px; }
+
+    .contact-links { display: flex; flex-wrap: wrap; gap: 15px; }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid #1e293b;
+      color: #77869d;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 16px 0; }
+      nav ul { flex-wrap: wrap; gap: 13px; }
+      .hero { padding: 75px 0; }
+      section { padding: 55px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">MANthan.dev</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="hero" id="home">
+      <span class="tag">Building my future in AI Infrastructure</span>
+      <h1>Hello, I'm Manthan.<br>
+        <span>Aspiring AI Infrastructure Engineer.</span>
+      </h1>
+      <p>
+        Learning and building across Linux, Networking, Cloud Computing,
+        DevOps, AI Platforms and AI Inference. Focused on developing
+        practical engineering skills through hands-on projects.
+      </p>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">Explore My Work</a>
+        <a class="btn" href="https://github.com/Manthanpatel210" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-intro">My interests, learning and engineering direction.</p>
+      <p class="about-text">
+        I'm Manthan Patel, an aspiring AI Infrastructure Engineer.
+        I'm following a structured learning journey to develop skills
+        in IT infrastructure, Linux administration, networking, cloud
+        platforms, DevOps, machine learning infrastructure and AI inference.
+        My focus is on understanding how modern systems are built,
+        deployed, monitored and optimized.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Technical Learning Areas</h2>
+      <p class="section-intro">Technologies and domains I'm developing skills in.</p>
+      <div class="grid">
+        <div class="card"><div class="symbol">🐧</div><h3>Linux & Networking</h3><p>Linux administration, TCP/IP, SSH, DNS and network fundamentals.</p></div>
+        <div class="card"><div class="symbol">☁️</div><h3>Cloud Computing</h3><p>AWS, Azure, Google Cloud, infrastructure and cloud architecture.</p></div>
+        <div class="card"><div class="symbol">⚙️</div><h3>DevOps & Automation</h3><p>Docker, Kubernetes, Terraform, CI/CD and infrastructure automation.</p></div>
+        <div class="card"><div class="symbol">🤖</div><h3>AI Infrastructure</h3><p>ML platforms, LLMOps, model serving and AI infrastructure concepts.</p></div>
+        <div class="card"><div class="symbol">🚀</div><h3>AI Inference</h3><p>Model serving, vLLM, GPU performance and inference optimization.</p></div>
+        <div class="card"><div class="symbol">📊</div><h3>Monitoring & SRE</h3><p>Observability, reliability, monitoring and infrastructure performance.</p></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects & Practical Work</h2>
+      <p class="section-intro">My hands-on engineering work will be documented here as I build it.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>450-Day AI Infrastructure Roadmap</h3>
+          <p>A structured learning repository covering infrastructure, cloud, DevOps and AI engineering.</p>
+          <br>
+          <a href="https://github.com/Manthanpatel210/450-days-ai-infrastructure-engineer" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+        </div>
+        <div class="card">
+          <h3>More Projects Coming</h3>
+          <p>Future projects will include practical labs, automation, cloud infrastructure and AI platform experiments.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <h2 class="section-title">My Engineering Journey</h2>
+      <p class="section-intro">The career direction I'm working towards.</p>
+      <div class="journey">
+        <h3>01 — IT & Cloud Support</h3>
+        <p>Building strong foundations in IT, hardware, Linux and networking.</p>
+        <br>
+        <h3>02 — Cloud & DevOps Engineering</h3>
+        <p>Developing cloud, containers, Kubernetes and automation skills.</p>
+        <br>
+        <h3>03 — AI Infrastructure & MLOps</h3>
+        <p>Learning ML platforms, model pipelines and LLM infrastructure.</p>
+        <br>
+        <h3>04 — AI Inference & Performance</h3>
+        <p>Exploring GPU computing, model serving and performance optimization.</p>
+        <br>
+        <h3>05 — AI Systems Engineering</h3>
+        <p>Working towards advanced, reliable and scalable AI systems.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-intro">Follow my learning journey and technical projects.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="https://github.com/Manthanpatel210" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="btn" href="mailto:manthanpatel1828@gmail.com">Email Me</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Manthan Patel. Built with HTML and CSS.
+  </div>
+</footer>
+
+</body>
+</html>
