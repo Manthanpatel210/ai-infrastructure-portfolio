@@ -1,264 +1,246 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Manthan Patel — Aspiring AI Infrastructure Engineer exploring Linux, Cloud, DevOps and AI Inference.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Manthan Patel — aspiring AI Infrastructure Engineer building foundations in Linux, networking, cloud, DevOps and AI systems through structured learning and hands-on projects.">
+  <meta property="og:title" content="Manthan Patel | AI Infrastructure">
+  <meta property="og:description" content="A practical engineering journey across cloud, DevOps, platform engineering and AI infrastructure.">
+  <meta property="og:type" content="website">
   <title>Manthan Patel | AI Infrastructure Engineer</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
+    :root {
+      color-scheme: dark;
+      --bg: #080d18;
+      --surface: #101827;
+      --surface-soft: #0c1422;
+      --border: #24334a;
+      --text: #e8edf7;
+      --muted: #a5b2c7;
+      --subtle: #7888a1;
+      --accent: #60a5fa;
+      --accent-strong: #3b82f6;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
-      background: #080d18;
-      color: #e8edf7;
-      font-family: Arial, sans-serif;
-      line-height: 1.7;
+      margin: 0;
+      background: radial-gradient(ellipse at 80% 0%, rgba(37,99,235,.13), transparent 34%), var(--bg);
+      color: var(--text);
+      font: 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
     a { color: inherit; text-decoration: none; }
-
-    .container { width: min(1100px, 90%); margin: auto; }
-
-    header {
-      border-bottom: 1px solid #1e293b;
-      position: sticky;
-      top: 0;
-      background: rgba(8,13,24,.95);
-      backdrop-filter: blur(12px);
-      z-index: 10;
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8,13,24,.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(36,51,74,.8);
     }
-
-    nav {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--accent); font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: .9rem; }
+    .hero { padding: 112px 0 94px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 6px 12px; border: 1px solid #29466c; border-radius: 999px;
+      color: #9cc8ff; background: rgba(16,32,57,.75); font-size: .82rem; font-weight: 650;
     }
-
-    .logo { font-size: 20px; font-weight: bold; color: #60a5fa; }
-
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 25px;
-      font-size: 14px;
-      color: #b8c4d8;
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #60a5fa; box-shadow: 0 0 12px #60a5fa; }
+    h1 { max-width: 900px; margin: 24px 0 18px; font-size: clamp(2.6rem, 7vw, 5.1rem); line-height: 1.06; letter-spacing: -.065em; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 690px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); margin: 0 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 46px;
+      padding: 10px 17px; border: 1px solid var(--border); border-radius: 8px;
+      font-weight: 700; font-size: .9rem; transition: transform .18s ease, border-color .18s ease, background .18s ease;
     }
-
-    nav a:hover { color: #60a5fa; }
-
-    .hero { padding: 115px 0 100px; }
-
-    .tag {
-      display: inline-block;
-      color: #60a5fa;
-      border: 1px solid #25466f;
-      background: #102039;
-      border-radius: 30px;
-      padding: 7px 15px;
-      font-size: 13px;
-      margin-bottom: 25px;
-    }
-
-    h1 {
-      font-size: clamp(38px, 7vw, 68px);
-      line-height: 1.12;
-      letter-spacing: -2px;
-      max-width: 850px;
-    }
-
-    h1 span { color: #60a5fa; }
-
-    .hero p {
-      color: #a9b6ca;
-      max-width: 650px;
-      margin: 25px 0;
-      font-size: 17px;
-    }
-
-    .buttons { display: flex; flex-wrap: wrap; gap: 14px; }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 21px;
-      border-radius: 7px;
-      font-weight: bold;
-      font-size: 14px;
-      border: 1px solid #334155;
-    }
-
-    .primary { background: #2563eb; border-color: #2563eb; color: white; }
-    .btn:hover { opacity: .85; }
-
-    section { padding: 75px 0; border-top: 1px solid #172235; }
-
-    .section-title { font-size: 30px; margin-bottom: 12px; }
-    .section-intro { color: #94a3b8; margin-bottom: 30px; }
-
-    .about-text { color: #b8c4d8; max-width: 800px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-
+    .button:hover { transform: translateY(-2px); border-color: #548acb; color: white; }
+    .button-primary { background: var(--accent-strong); border-color: var(--accent-strong); color: white; }
+    .button-primary:hover { background: #2563eb; }
+    section { padding: 76px 0; border-top: 1px solid rgba(36,51,74,.72); }
+    .section-kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .13em; font-size: .74rem; font-weight: 800; }
+    .section-title { margin: 8px 0 10px; font-size: clamp(1.8rem, 4vw, 2.35rem); letter-spacing: -.04em; line-height: 1.2; }
+    .section-intro { color: var(--subtle); max-width: 720px; margin: 0 0 30px; }
+    .about-copy { max-width: 820px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .card {
-      background: #101827;
-      border: 1px solid #26354a;
-      border-radius: 12px;
-      padding: 23px;
+      height: 100%; padding: 23px; border: 1px solid var(--border); border-radius: 13px;
+      background: linear-gradient(155deg, rgba(16,24,39,.96), rgba(12,20,34,.96));
     }
-
-    .card h3 { color: #dceaff; margin-bottom: 10px; }
-    .card p { color: #9eacc1; font-size: 14px; }
-    .card .symbol { font-size: 25px; margin-bottom: 12px; }
-
-    .journey {
-      border-left: 2px solid #2563eb;
-      padding-left: 24px;
-      color: #a9b6ca;
+    .card-icon { font-size: 1.45rem; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; letter-spacing: -.015em; }
+    .card p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .status { display: inline-block; margin-top: 15px; color: #9cc8ff; font-size: .76rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+    .project-card { display: flex; flex-direction: column; align-items: flex-start; }
+    .project-card .card-link { margin-top: auto; padding-top: 20px; color: #9cc8ff; font-size: .9rem; font-weight: 700; }
+    .project-label { display: inline-block; margin-bottom: 12px; color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .journey { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .journey-step { padding: 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); }
+    .journey-number { color: var(--accent); font-size: .78rem; font-weight: 800; }
+    .journey-step h3 { margin: 8px 0 6px; font-size: .98rem; line-height: 1.35; }
+    .journey-step p { margin: 0; color: var(--muted); font-size: .83rem; }
+    .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .principle { display: flex; gap: 13px; padding: 17px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); }
+    .principle-mark { flex: 0 0 25px; color: var(--accent); font-weight: 900; }
+    .principle strong { display: block; margin-bottom: 3px; font-size: .92rem; }
+    .principle span { color: var(--muted); font-size: .86rem; }
+    .contact-panel { padding: 28px; border: 1px solid #29466c; border-radius: 14px; background: linear-gradient(120deg, rgba(16,32,57,.85), rgba(16,24,39,.9)); }
+    .contact-panel p { color: var(--muted); margin: 8px 0 20px; }
+    footer { padding: 28px 0; border-top: 1px solid var(--border); color: var(--subtle); font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 850px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
-    .journey h3 { color: #e8edf7; margin-bottom: 5px; }
-
-    .contact-links { display: flex; flex-wrap: wrap; gap: 15px; }
-
-    footer {
-      padding: 28px 0;
-      border-top: 1px solid #1e293b;
-      color: #77869d;
-      font-size: 13px;
-      text-align: center;
+    @media (max-width: 600px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      .nav { align-items: flex-start; flex-direction: column; padding: 13px 0; gap: 10px; }
+      .nav-links { gap: 10px 16px; font-size: .83rem; }
+      .hero { padding: 76px 0 68px; }
+      section { padding: 58px 0; }
+      .grid, .journey, .principles { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+      .footer-inner { flex-direction: column; }
     }
-
-    @media (max-width: 650px) {
-      nav { align-items: flex-start; flex-direction: column; padding: 16px 0; }
-      nav ul { flex-wrap: wrap; gap: 13px; }
-      .hero { padding: 75px 0; }
-      section { padding: 55px 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="#home">MANthan.dev</a>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#journey">Journey</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <div class="container">
-    <div class="hero" id="home">
-      <span class="tag">Building my future in AI Infrastructure</span>
-      <h1>Hello, I'm Manthan.<br>
-        <span>Aspiring AI Infrastructure Engineer.</span>
-      </h1>
-      <p>
-        Learning and building across Linux, Networking, Cloud Computing,
-        DevOps, AI Platforms and AI Inference. Focused on developing
-        practical engineering skills through hands-on projects.
-      </p>
-      <div class="buttons">
-        <a class="btn primary" href="#projects">Explore My Work</a>
-        <a class="btn" href="https://github.com/Manthanpatel210" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
-      </div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Manthan Patel, home">MANthan.dev</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#focus">Focus</a></li>
+          <li><a href="#work">Repositories</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
 
-    <section id="about">
-      <h2 class="section-title">About Me</h2>
-      <p class="section-intro">My interests, learning and engineering direction.</p>
-      <p class="about-text">
-        I'm Manthan Patel, an aspiring AI Infrastructure Engineer.
-        I'm following a structured learning journey to develop skills
-        in IT infrastructure, Linux administration, networking, cloud
-        platforms, DevOps, machine learning infrastructure and AI inference.
-        My focus is on understanding how modern systems are built,
-        deployed, monitored and optimized.
-      </p>
-    </section>
-
-    <section id="skills">
-      <h2 class="section-title">Technical Learning Areas</h2>
-      <p class="section-intro">Technologies and domains I'm developing skills in.</p>
-      <div class="grid">
-        <div class="card"><div class="symbol">🐧</div><h3>Linux & Networking</h3><p>Linux administration, TCP/IP, SSH, DNS and network fundamentals.</p></div>
-        <div class="card"><div class="symbol">☁️</div><h3>Cloud Computing</h3><p>AWS, Azure, Google Cloud, infrastructure and cloud architecture.</p></div>
-        <div class="card"><div class="symbol">⚙️</div><h3>DevOps & Automation</h3><p>Docker, Kubernetes, Terraform, CI/CD and infrastructure automation.</p></div>
-        <div class="card"><div class="symbol">🤖</div><h3>AI Infrastructure</h3><p>ML platforms, LLMOps, model serving and AI infrastructure concepts.</p></div>
-        <div class="card"><div class="symbol">🚀</div><h3>AI Inference</h3><p>Model serving, vLLM, GPU performance and inference optimization.</p></div>
-        <div class="card"><div class="symbol">📊</div><h3>Monitoring & SRE</h3><p>Observability, reliability, monitoring and infrastructure performance.</p></div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <h2 class="section-title">Projects & Practical Work</h2>
-      <p class="section-intro">My hands-on engineering work will be documented here as I build it.</p>
-      <div class="grid">
-        <div class="card">
-          <h3>450-Day AI Infrastructure Roadmap</h3>
-          <p>A structured learning repository covering infrastructure, cloud, DevOps and AI engineering.</p>
-          <br>
-          <a href="https://github.com/Manthanpatel210/450-days-ai-infrastructure-engineer" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+  <main>
+    <div class="container">
+      <section class="hero" id="home" style="border-top:0">
+        <span class="eyebrow">Learning · Building · Documenting</span>
+        <h1>Building towards <span>AI Infrastructure Engineering.</span></h1>
+        <p class="hero-copy">
+          I'm Manthan Patel. I'm developing practical foundations in Linux, networking, cloud and DevOps,
+          with a long-term focus on reliable platforms and AI systems. I learn by studying, building labs
+          and documenting what I can reproduce.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="#work">Explore my work</a>
+          <a class="button" href="https://github.com/Manthanpatel210" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
         </div>
-        <div class="card">
-          <h3>More Projects Coming</h3>
-          <p>Future projects will include practical labs, automation, cloud infrastructure and AI platform experiments.</p>
+      </section>
+
+      <section id="about">
+        <div class="section-kicker">01 / About</div>
+        <h2 class="section-title">A practical, evidence-led learning journey.</h2>
+        <p class="about-copy">
+          My goal is to understand how modern infrastructure is designed, deployed, secured, automated,
+          monitored and improved. I'm following a structured roadmap from IT and Linux foundations through
+          cloud engineering, DevOps, platform engineering, MLOps and AI infrastructure. This site separates
+          the areas I'm currently learning from completed work, so visitors can see an honest picture of my progress.
+        </p>
+      </section>
+
+      <section id="focus">
+        <div class="section-kicker">02 / Technical focus</div>
+        <h2 class="section-title">Domains I'm developing.</h2>
+        <p class="section-intro">These are learning and exploration areas, not claims of expert-level or production experience.</p>
+        <div class="grid">
+          <article class="card"><div class="card-icon" aria-hidden="true">🐧</div><h3>Linux & Networking</h3><p>Operating-system fundamentals, command-line workflows, TCP/IP, DNS, SSH and troubleshooting.</p><span class="status">Foundation focus</span></article>
+          <article class="card"><div class="card-icon" aria-hidden="true">☁️</div><h3>Cloud Engineering</h3><p>Cloud concepts, AWS fundamentals, compute, networking, storage, identity and security.</p><span class="status">Learning focus</span></article>
+          <article class="card"><div class="card-icon" aria-hidden="true">⚙️</div><h3>DevOps & Automation</h3><p>Git, scripting, CI/CD, containers, Kubernetes and infrastructure as code.</p><span class="status">Learning focus</span></article>
+          <article class="card"><div class="card-icon" aria-hidden="true">🧭</div><h3>Platform Engineering</h3><p>Developer platforms, repeatable infrastructure workflows, reliability and operational practices.</p><span class="status">Future direction</span></article>
+          <article class="card"><div class="card-icon" aria-hidden="true">🤖</div><h3>AI Infrastructure</h3><p>ML platforms, MLOps, LLMOps, model deployment and the infrastructure behind AI workloads.</p><span class="status">Future direction</span></article>
+          <article class="card"><div class="card-icon" aria-hidden="true">🚀</div><h3>AI Inference & Systems</h3><p>Model serving, GPU infrastructure, inference performance and distributed systems concepts.</p><span class="status">Long-term focus</span></article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="journey">
-      <h2 class="section-title">My Engineering Journey</h2>
-      <p class="section-intro">The career direction I'm working towards.</p>
-      <div class="journey">
-        <h3>01 — IT & Cloud Support</h3>
-        <p>Building strong foundations in IT, hardware, Linux and networking.</p>
-        <br>
-        <h3>02 — Cloud & DevOps Engineering</h3>
-        <p>Developing cloud, containers, Kubernetes and automation skills.</p>
-        <br>
-        <h3>03 — AI Infrastructure & MLOps</h3>
-        <p>Learning ML platforms, model pipelines and LLM infrastructure.</p>
-        <br>
-        <h3>04 — AI Inference & Performance</h3>
-        <p>Exploring GPU computing, model serving and performance optimization.</p>
-        <br>
-        <h3>05 — AI Systems Engineering</h3>
-        <p>Working towards advanced, reliable and scalable AI systems.</p>
-      </div>
-    </section>
+      <section id="work">
+        <div class="section-kicker">03 / Technical work</div>
+        <h2 class="section-title">My repositories.</h2>
+        <p class="section-intro">The work is organised into separate repositories so each learning track has a clear purpose.</p>
+        <div class="grid">
+          <article class="card project-card">
+            <span class="project-label">Main engineering roadmap</span>
+            <h3>450-Day AI Infrastructure Engineer Roadmap</h3>
+            <p>A structured progression through IT support, Linux, programming, cloud, DevOps, Kubernetes, MLOps and advanced AI infrastructure topics. Includes study notes, labs and interview preparation as the journey progresses.</p>
+            <a class="card-link" href="https://github.com/Manthanpatel210/450-days-ai-infrastructure-engineer" target="_blank" rel="noopener noreferrer">Explore roadmap repository ↗</a>
+          </article>
+          <article class="card project-card">
+            <span class="project-label">Personal portfolio</span>
+            <h3>AI Infrastructure Portfolio</h3>
+            <p>This website is the public overview of my learning direction and selected work. Completed projects will be added with architecture, implementation details, validation and lessons learned.</p>
+            <a class="card-link" href="https://github.com/Manthanpatel210/ai-infrastructure-portfolio" target="_blank" rel="noopener noreferrer">View website source ↗</a>
+          </article>
+          <article class="card project-card">
+            <span class="project-label">Foundational coursework</span>
+            <h3>IT Support, Networking & Cloud</h3>
+            <p>A separate learning space for IT support, CompTIA A+ and Network+ topics, cloud computing modules, practice questions and practical exercises.</p>
+            <a class="card-link" href="https://github.com/Manthanpatel210/IT-Support-Networking-Cloud-Portfolio" target="_blank" rel="noopener noreferrer">Explore coursework repository ↗</a>
+          </article>
+        </div>
+      </section>
 
-    <section id="contact">
-      <h2 class="section-title">Let's Connect</h2>
-      <p class="section-intro">Follow my learning journey and technical projects.</p>
-      <div class="contact-links">
-        <a class="btn primary" href="https://github.com/Manthanpatel210" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a class="btn" href="mailto:manthanpatel1828@gmail.com">Email Me</a>
-      </div>
-    </section>
-  </div>
-</main>
+      <section id="journey">
+        <div class="section-kicker">04 / Career direction</div>
+        <h2 class="section-title">The engineering path I'm working towards.</h2>
+        <p class="section-intro">A direction for continuous learning—not a claim that each role or stage has already been achieved.</p>
+        <div class="journey">
+          <article class="journey-step"><span class="journey-number">01</span><h3>IT & Cloud Support</h3><p>Build strong foundations in systems, hardware, operating systems and networking.</p></article>
+          <article class="journey-step"><span class="journey-number">02</span><h3>Cloud & DevOps</h3><p>Develop cloud, scripting, containers, CI/CD and infrastructure automation skills.</p></article>
+          <article class="journey-step"><span class="journey-number">03</span><h3>Platform & MLOps</h3><p>Explore platform workflows, ML pipelines, deployment and operational reliability.</p></article>
+          <article class="journey-step"><span class="journey-number">04</span><h3>AI Infrastructure</h3><p>Learn the compute, storage, networking and orchestration behind AI workloads.</p></article>
+          <article class="journey-step"><span class="journey-number">05</span><h3>AI Systems & Inference</h3><p>Work towards model serving, GPU performance and scalable distributed AI systems.</p></article>
+        </div>
+      </section>
 
-<footer>
-  <div class="container">
-    © 2026 Manthan Patel. Built with HTML and CSS.
-  </div>
-</footer>
+      <section id="approach">
+        <div class="section-kicker">05 / Engineering approach</div>
+        <h2 class="section-title">How I document and improve my work.</h2>
+        <p class="section-intro">Good engineering is not just about getting something to work. It is also about making the result understandable, repeatable and verifiable.</p>
+        <div class="principles">
+          <div class="principle"><span class="principle-mark">01</span><div><strong>Be accurate about progress</strong><span>Clearly label work as planned, in progress or completed. Never present a learning topic as a proven skill.</span></div></div>
+          <div class="principle"><span class="principle-mark">02</span><div><strong>Make work reproducible</strong><span>Record useful steps, commands, configuration and the reasoning behind technical decisions.</span></div></div>
+          <div class="principle"><span class="principle-mark">03</span><div><strong>Learn from troubleshooting</strong><span>Document errors, investigation, fixes, limitations and lessons—not only successful outcomes.</span></div></div>
+          <div class="principle"><span class="principle-mark">04</span><div><strong>Support claims with evidence</strong><span>Publish project results and performance measurements only after implementation and validation.</span></div></div>
+        </div>
+      </section>
 
+      <section id="contact">
+        <div class="contact-panel">
+          <div class="section-kicker">06 / Connect</div>
+          <h2 class="section-title">Follow the journey.</h2>
+          <p>I'm documenting what I learn and building practical work step by step. Explore my repositories to follow the progress.</p>
+          <div class="actions">
+            <a class="button button-primary" href="https://github.com/Manthanpatel210" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="button" href="mailto:manthanpatel1828@gmail.com">Email me</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Manthan Patel · Built with HTML and CSS.</span>
+      <span>Learning in public · Building with evidence.</span>
+    </div>
+  </footer>
 </body>
 </html>
