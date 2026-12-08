@@ -60,10 +60,16 @@ IT / Cloud Support → Cloud & DevOps Engineering → Platform Engineering → M
 
 *This portfolio is a work in progress and will be updated as I complete practical projects and develop demonstrable engineering skills.*
 
-## Monthly achievement badges
+## Project evidence and monthly achievements
 
-This professional portfolio has its own monthly review, separate from the IT Support portfolio and the 450-day learning roadmap.
+This is the professional project track. It is intentionally separate from the learning roadmap and IT Support coursework.
 
-[![December 2026 — Portfolio Foundation Builder](ACHIEVEMENTS/december-2026.svg)](ACHIEVEMENTS/README.md)
+Projects are featured only when there is meaningful implementation evidence. Each case study should include the problem, architecture, implementation, security considerations, tests, troubleshooting, measured results where available and limitations.
 
-[View the evidence and monthly badge criteria](ACHIEVEMENTS/README.md). This interim award recognises the published portfolio foundation; it is not an engineering project credential.
+Monthly reviews consider completed project milestones and verified engineering challenges. Easy / Medium / Hard labels describe the complexity of project issues; they are not LeetCode percentiles. A monthly badge is added only when the work meets the documented review standard.
+
+[View monthly evidence and review criteria](ACHIEVEMENTS/README.md) · [GitHub profile](https://github.com/Manthanpatel210)
+
+---
+
+*This portfolio is a work in progress. Planned work and learning topics are not presented as completed production experience.*
