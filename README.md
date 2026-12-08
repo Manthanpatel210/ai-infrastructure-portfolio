@@ -59,3 +59,11 @@ IT / Cloud Support → Cloud & DevOps Engineering → Platform Engineering → M
 ---
 
 *This portfolio is a work in progress and will be updated as I complete practical projects and develop demonstrable engineering skills.*
+
+## Monthly achievement badges
+
+This professional portfolio has its own monthly review, separate from the IT Support portfolio and the 450-day learning roadmap.
+
+[![December 2026 — Portfolio Foundation Builder](ACHIEVEMENTS/december-2026.svg)](ACHIEVEMENTS/README.md)
+
+[View the evidence and monthly badge criteria](ACHIEVEMENTS/README.md). This interim award recognises the published portfolio foundation; it is not an engineering project credential.
